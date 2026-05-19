@@ -1,0 +1,541 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="{{ data.theme }}">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>SG Graphics</title>
+<link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=DM+Sans:ital,wght@0,300;0,400;0,500;1,400&display=swap" rel="stylesheet"/>
+<style>
+/* ── THEMES ─────────────────────────────────────────────────── */
+[data-theme="dark"] {
+  --bg: #0a0a0a; --surface: #141414; --card: #1a1a1a;
+  --border: #2a2a2a; --white: #f0ede6; --muted: #777;
+  --gold: #e8c84a; --gold2: #f5d97a; --shadow: rgba(0,0,0,0.6);
+}
+[data-theme="light"] {
+  --bg: #f5f3ee; --surface: #ece9e2; --card: #ffffff;
+  --border: #d8d4c8; --white: #1a1a1a; --muted: #888;
+  --gold: #b8860b; --gold2: #c9960c; --shadow: rgba(0,0,0,0.15);
+}
+[data-theme="midnight"] {
+  --bg: #050510; --surface: #0d0d22; --card: #12122a;
+  --border: #222244; --white: #e8e8ff; --muted: #6666aa;
+  --gold: #7b68ee; --gold2: #9d8fff; --shadow: rgba(0,0,10,0.8);
+}
+[data-theme="forest"] {
+  --bg: #0b120b; --surface: #121e12; --card: #182018;
+  --border: #253025; --white: #e8f0e8; --muted: #6a886a;
+  --gold: #4caf50; --gold2: #66bb6a; --shadow: rgba(0,10,0,0.7);
+}
+[data-theme="rose"] {
+  --bg: #1a0a0f; --surface: #240f17; --card: #2e1520;
+  --border: #3d1f2a; --white: #fce8ef; --muted: #a06070;
+  --gold: #e91e8c; --gold2: #f06292; --shadow: rgba(20,0,10,0.7);
+}
+
+/* ── RESET ────────────────────────────────────────────────────── */
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+html { scroll-behavior: smooth; }
+body {
+  background: var(--bg); color: var(--white);
+  font-family: 'DM Sans', sans-serif;
+  min-height: 100vh; overflow-x: hidden;
+  transition: background .4s, color .4s;
+}
+
+/* ── HEADER ──────────────────────────────────────────────────── */
+header {
+  position: sticky; top: 0; z-index: 200;
+  background: color-mix(in srgb, var(--bg) 88%, transparent);
+  backdrop-filter: blur(16px);
+  border-bottom: 1px solid var(--border);
+  display: flex; align-items: center; justify-content: space-between;
+  padding: 0 40px; height: 72px;
+  transition: background .4s;
+}
+.logo {
+  font-family: 'Bebas Neue', sans-serif;
+  font-size: 2rem; letter-spacing: .14em;
+  color: var(--gold);
+  text-shadow: 0 0 28px color-mix(in srgb, var(--gold) 40%, transparent);
+}
+.logo span { color: var(--white); }
+
+nav { display: flex; align-items: center; gap: 28px; }
+nav a {
+  color: var(--muted); text-decoration: none;
+  font-size: .82rem; letter-spacing: .07em; text-transform: uppercase;
+  transition: color .2s;
+}
+nav a:hover { color: var(--gold); }
+
+.admin-badge {
+  background: var(--gold); color: #000;
+  font-size: .72rem; font-weight: 600;
+  padding: 4px 12px; border-radius: 50px;
+  letter-spacing: .06em; text-transform: uppercase;
+}
+.btn-logout {
+  background: none; border: 1px solid var(--border);
+  color: var(--muted); font-size: .78rem;
+  padding: 6px 14px; border-radius: 6px;
+  cursor: pointer; text-decoration: none;
+  transition: all .2s;
+}
+.btn-logout:hover { border-color: #e55; color: #e55; }
+
+/* ── HERO ─────────────────────────────────────────────────────── */
+.hero {
+  text-align: center; padding: 110px 24px 70px;
+  position: relative; overflow: hidden;
+}
+.hero::before {
+  content: '';
+  position: absolute; top: -60px; left: 50%;
+  transform: translateX(-50%);
+  width: 700px; height: 700px;
+  background: radial-gradient(circle, color-mix(in srgb, var(--gold) 10%, transparent) 0%, transparent 70%);
+  pointer-events: none;
+}
+.hero h1 {
+  font-family: 'Bebas Neue', sans-serif;
+  font-size: clamp(3.5rem, 11vw, 7.5rem);
+  letter-spacing: .08em; line-height: 1;
+  animation: fadeUp .7s ease both;
+}
+.hero h1 em { color: var(--gold); font-style: normal; }
+.hero p {
+  margin: 18px auto 0; color: var(--muted);
+  font-size: 1rem; max-width: 460px; line-height: 1.7;
+  animation: fadeUp .7s .15s ease both;
+}
+.hero-btns {
+  display: flex; justify-content: center; gap: 14px;
+  flex-wrap: wrap; margin-top: 38px;
+  animation: fadeUp .7s .25s ease both;
+}
+@keyframes fadeUp {
+  from { opacity:0; transform: translateY(20px); }
+  to   { opacity:1; transform: translateY(0); }
+}
+
+/* ── WHATSAPP BTN ─────────────────────────────────────────────── */
+.wa-btn {
+  display: inline-flex; align-items: center; gap: 10px;
+  background: #25D366; color: #fff;
+  font-size: .95rem; font-weight: 500;
+  padding: 14px 32px; border-radius: 50px;
+  text-decoration: none; border: none; cursor: pointer;
+  box-shadow: 0 4px 28px rgba(37,211,102,.3);
+  transition: transform .2s, box-shadow .2s;
+}
+.wa-btn:hover { transform: translateY(-2px); box-shadow: 0 8px 36px rgba(37,211,102,.45); }
+.wa-btn svg { width: 22px; height: 22px; fill: #fff; }
+
+.btn-login-hero {
+  display: inline-flex; align-items: center; gap: 8px;
+  border: 1px solid var(--border); color: var(--muted);
+  font-size: .88rem; padding: 14px 28px; border-radius: 50px;
+  text-decoration: none; transition: all .2s;
+}
+.btn-login-hero:hover { border-color: var(--gold); color: var(--gold); }
+
+/* ── THEME SWITCHER (admin only) ─────────────────────────────── */
+.theme-bar {
+  display: flex; align-items: center; justify-content: center;
+  gap: 10px; padding: 18px 24px;
+  background: var(--surface);
+  border-top: 1px solid var(--border);
+  border-bottom: 1px solid var(--border);
+  flex-wrap: wrap;
+}
+.theme-bar span {
+  font-size: .78rem; letter-spacing: .08em;
+  text-transform: uppercase; color: var(--muted); margin-right: 6px;
+}
+.theme-dot {
+  width: 32px; height: 32px; border-radius: 50%;
+  border: 2px solid transparent; cursor: pointer;
+  transition: transform .2s, border-color .2s;
+}
+.theme-dot:hover { transform: scale(1.15); }
+.theme-dot.active { border-color: var(--gold); transform: scale(1.15); }
+.theme-dot[data-t="dark"]     { background: #1a1a1a; }
+.theme-dot[data-t="light"]    { background: linear-gradient(135deg,#f5f3ee,#ece9e2); }
+.theme-dot[data-t="midnight"] { background: #12122a; }
+.theme-dot[data-t="forest"]   { background: #182018; }
+.theme-dot[data-t="rose"]     { background: #2e1520; }
+
+/* ── SECTIONS ────────────────────────────────────────────────── */
+section.cat-section {
+  max-width: 1280px; margin: 0 auto; padding: 64px 28px;
+}
+.sec-head {
+  display: flex; align-items: center; gap: 16px;
+  margin-bottom: 36px; flex-wrap: wrap;
+}
+.sec-title {
+  font-family: 'Bebas Neue', sans-serif;
+  font-size: 2.1rem; letter-spacing: .1em; color: var(--gold);
+}
+.sec-emoji { font-size: 1.8rem; }
+.sec-line { flex: 1; height: 1px; background: var(--border); min-width: 30px; }
+
+/* ── UPLOAD ZONE ─────────────────────────────────────────────── */
+.upload-zone {
+  border: 2px dashed var(--border);
+  border-radius: 14px; padding: 36px;
+  text-align: center; cursor: pointer;
+  transition: border-color .2s, background .2s;
+  margin-bottom: 40px; position: relative;
+}
+.upload-zone input[type=file] {
+  position: absolute; inset: 0; opacity: 0;
+  cursor: pointer; width: 100%; height: 100%;
+}
+.upload-zone:hover { border-color: var(--gold); background: color-mix(in srgb, var(--gold) 4%, transparent); }
+.upload-zone .uz-icon { font-size: 2.6rem; margin-bottom: 10px; }
+.upload-zone p { color: var(--muted); font-size: .9rem; margin-top: 4px; }
+.upload-zone strong { color: var(--gold); }
+
+/* ── GRID ────────────────────────────────────────────────────── */
+.grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(230px, 1fr));
+  gap: 24px;
+}
+
+/* ── CARD ────────────────────────────────────────────────────── */
+.card {
+  background: var(--card);
+  border: 1px solid var(--border);
+  border-radius: 14px; overflow: hidden;
+  transition: transform .25s, box-shadow .25s, border-color .25s;
+  position: relative;
+}
+.card:hover {
+  transform: translateY(-5px);
+  box-shadow: 0 16px 48px var(--shadow);
+  border-color: var(--gold);
+}
+.card-img {
+  width: 100%; aspect-ratio: 4/3;
+  object-fit: cover; display: block;
+  background: #111;
+  transition: transform .4s;
+}
+.card:hover .card-img { transform: scale(1.06); }
+.card-img-wrap { overflow: hidden; position: relative; }
+
+.del-btn {
+  position: absolute; top: 9px; right: 9px;
+  background: rgba(0,0,0,.75); color: #ff6b6b;
+  border: none; width: 30px; height: 30px;
+  border-radius: 50%; font-size: 1rem;
+  cursor: pointer; opacity: 0;
+  display: flex; align-items: center; justify-content: center;
+  transition: opacity .2s;
+}
+.card:hover .del-btn { opacity: 1; }
+
+.card-body { padding: 16px; }
+.card-cat {
+  font-size: .68rem; letter-spacing: .12em;
+  text-transform: uppercase; color: var(--gold); margin-bottom: 4px;
+}
+.card-name {
+  font-size: .95rem; font-weight: 500; color: var(--white);
+  margin-bottom: 14px;
+  white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
+}
+.price-row { display: flex; align-items: center; gap: 8px; }
+.price-disp {
+  font-family: 'Bebas Neue', sans-serif;
+  font-size: 1.55rem; color: var(--gold2); flex: 1; letter-spacing: .04em;
+}
+.price-inp {
+  background: var(--surface); border: 1px solid var(--gold);
+  color: var(--white); font-family: 'Bebas Neue', sans-serif;
+  font-size: 1.4rem; padding: 4px 10px; border-radius: 8px;
+  width: 120px; display: none; outline: none;
+}
+.btn-edit, .btn-save {
+  background: none; font-size: .76rem;
+  padding: 5px 10px; border-radius: 7px; cursor: pointer;
+  transition: all .2s; white-space: nowrap;
+}
+.btn-edit { border: 1px solid var(--border); color: var(--muted); }
+.btn-edit:hover { border-color: var(--gold); color: var(--gold); }
+.btn-save { border: 1px solid var(--gold); color: var(--gold); display: none; }
+.btn-save:hover { background: var(--gold); color: #000; }
+
+/* ── EMPTY STATE ─────────────────────────────────────────────── */
+.empty {
+  text-align: center; padding: 48px 20px;
+  color: var(--muted); font-size: .9rem;
+  border: 1px dashed var(--border); border-radius: 14px;
+  display: none;
+}
+.empty.show { display: block; }
+
+/* ── TOAST ───────────────────────────────────────────────────── */
+.toast {
+  position: fixed; bottom: 32px; left: 50%;
+  transform: translateX(-50%) translateY(80px);
+  background: var(--gold); color: #000;
+  padding: 12px 30px; border-radius: 50px;
+  font-size: .88rem; font-weight: 500;
+  transition: transform .3s; z-index: 9999;
+  pointer-events: none;
+}
+.toast.show { transform: translateX(-50%) translateY(0); }
+
+/* ── FOOTER ──────────────────────────────────────────────────── */
+footer {
+  text-align: center; padding: 40px 20px;
+  border-top: 1px solid var(--border);
+  color: var(--muted); font-size: .82rem; letter-spacing: .05em;
+}
+footer strong { color: var(--gold); }
+
+/* ── SPINNER ─────────────────────────────────────────────────── */
+.spinner {
+  display: inline-block; width: 18px; height: 18px;
+  border: 2px solid var(--border);
+  border-top-color: var(--gold);
+  border-radius: 50%; animation: spin .6s linear infinite;
+  vertical-align: middle; margin-right: 6px;
+}
+@keyframes spin { to { transform: rotate(360deg); } }
+
+@media(max-width:600px){
+  header { padding: 0 16px; }
+  nav a  { display: none; }
+}
+</style>
+</head>
+<body>
+
+<!-- ── HEADER ────────────────────────────────────────────────── -->
+<header>
+  <div class="logo">SG <span>Graphics</span></div>
+  <nav>
+    <a href="#thumbnails">Thumbnails</a>
+    <a href="#posters">Posters</a>
+    <a href="#advertising">Ads</a>
+    <a href="#pamphlets">Pamphlets</a>
+    {% if is_admin %}
+      <span class="admin-badge">⚙ Admin</span>
+      <a href="/logout" class="btn-logout">Logout</a>
+    {% endif %}
+  </nav>
+</header>
+
+<!-- ── HERO ──────────────────────────────────────────────────── -->
+<div class="hero">
+  <h1>Creative Design<br/><em>That Sells.</em></h1>
+  <p>Professional thumbnails, posters, advertising creatives &amp; pamphlets — crafted with precision for your brand.</p>
+  <div class="hero-btns">
+    <a class="wa-btn" href="{{ wa_link }}" target="_blank">
+      <svg viewBox="0 0 32 32"><path d="M16 2C8.268 2 2 8.268 2 16c0 2.496.651 4.838 1.789 6.873L2 30l7.328-1.762A13.93 13.93 0 0016 30c7.732 0 14-6.268 14-14S23.732 2 16 2zm0 25.4a11.35 11.35 0 01-5.79-1.588l-.414-.247-4.347 1.046 1.075-4.224-.271-.435A11.358 11.358 0 014.6 16c0-6.289 5.111-11.4 11.4-11.4S27.4 9.711 27.4 16 22.289 27.4 16 27.4zm6.27-8.516c-.344-.172-2.036-1.004-2.352-1.118-.316-.115-.547-.172-.777.172-.23.344-.891 1.118-1.092 1.348-.2.23-.402.259-.746.086-.344-.172-1.452-.535-2.766-1.707-1.022-.912-1.712-2.039-1.912-2.383-.2-.344-.021-.53.15-.701.155-.154.344-.402.516-.603.172-.2.23-.344.344-.574.115-.23.057-.43-.029-.603-.086-.172-.777-1.874-1.065-2.566-.28-.673-.565-.582-.777-.593l-.661-.011a1.27 1.27 0 00-.919.43c-.316.344-1.207 1.176-1.207 2.867s1.236 3.326 1.408 3.557c.172.23 2.432 3.713 5.893 5.207.824.355 1.467.567 1.968.726.827.263 1.58.226 2.174.137.663-.1 2.036-.832 2.323-1.635.287-.804.287-1.491.2-1.635-.086-.143-.316-.23-.66-.402z"/></svg>
+      Chat on WhatsApp
+    </a>
+    {% if not is_admin %}
+    <a href="/login" class="btn-login-hero">🔐 Admin Login</a>
+    {% endif %}
+  </div>
+</div>
+
+<!-- ── THEME SWITCHER (admin only) ───────────────────────────── -->
+{% if is_admin %}
+<div class="theme-bar">
+  <span>🎨 Theme:</span>
+  {% for t in ['dark','light','midnight','forest','rose'] %}
+  <div class="theme-dot {% if data.theme == t %}active{% endif %}"
+       data-t="{{ t }}" title="{{ t|capitalize }}"
+       onclick="setTheme('{{ t }}')"></div>
+  {% endfor %}
+  <span style="margin-left:10px; font-size:.78rem; color:var(--muted)">
+    Current: <strong style="color:var(--gold)">{{ data.theme|capitalize }}</strong>
+  </span>
+</div>
+{% endif %}
+
+<!-- ── CATEGORIES ─────────────────────────────────────────────── -->
+{% for cat_key, cat in data.categories.items() %}
+<section class="cat-section" id="{{ cat_key }}">
+  <div class="sec-head">
+    <span class="sec-emoji">{{ cat.emoji }}</span>
+    <div class="sec-title">{{ cat.label }}</div>
+    <div class="sec-line"></div>
+  </div>
+
+  {% if is_admin %}
+  <div class="upload-zone" id="zone-{{ cat_key }}">
+    <input type="file" accept="image/*" multiple
+           onchange="uploadFiles(event, '{{ cat_key }}')"/>
+    <div class="uz-icon">{{ cat.emoji }}</div>
+    <p><strong>Click or drag images</strong> to upload {{ cat.label }}</p>
+    <p>PNG · JPG · WEBP supported</p>
+  </div>
+  {% endif %}
+
+  <div class="grid" id="grid-{{ cat_key }}">
+    {% for item in cat.designs %}
+    <div class="card" id="card-{{ item.id }}">
+      <div class="card-img-wrap">
+        <img class="card-img" src="/static/uploads/{{ item.file }}" alt="{{ item.name }}" loading="lazy"/>
+        {% if is_admin %}
+        <button class="del-btn" onclick="deleteItem('{{ cat_key }}','{{ item.id }}')" title="Delete">✕</button>
+        {% endif %}
+      </div>
+      <div class="card-body">
+        <div class="card-cat">{{ cat.label }}</div>
+        <div class="card-name" title="{{ item.name }}">{{ item.name }}</div>
+        <div class="price-row">
+          <div class="price-disp" id="disp-{{ item.id }}">{{ item.price }}</div>
+          {% if is_admin %}
+          <input class="price-inp" id="inp-{{ item.id }}" value="{{ item.price }}"/>
+          <button class="btn-edit" id="ebtn-{{ item.id }}"
+                  onclick="startEdit('{{ cat_key }}','{{ item.id }}')">✏ Edit</button>
+          <button class="btn-save" id="sbtn-{{ item.id }}"
+                  onclick="savePrice('{{ cat_key }}','{{ item.id }}')">✓ Save</button>
+          {% endif %}
+        </div>
+      </div>
+    </div>
+    {% endfor %}
+  </div>
+
+  {% if not cat.designs %}
+  <div class="empty show" id="empty-{{ cat_key }}">
+    No {{ cat.label|lower }} uploaded yet.
+    {% if is_admin %}Use the upload zone above to add some.{% endif %}
+  </div>
+  {% else %}
+  <div class="empty" id="empty-{{ cat_key }}"></div>
+  {% endif %}
+
+</section>
+{% endfor %}
+
+<!-- ── FOOTER ─────────────────────────────────────────────────── -->
+<footer>
+  <strong>SG Graphics</strong> &nbsp;·&nbsp; All rights reserved © 2025
+  &nbsp;·&nbsp; Designed with passion
+</footer>
+
+<div class="toast" id="toast"></div>
+
+<script>
+const IS_ADMIN = {{ 'true' if is_admin else 'false' }};
+
+// ── TOAST ─────────────────────────────────────────────────────
+function toast(msg, dur=2600) {
+  const t = document.getElementById('toast');
+  t.textContent = msg; t.classList.add('show');
+  setTimeout(() => t.classList.remove('show'), dur);
+}
+
+// ── THEME ─────────────────────────────────────────────────────
+async function setTheme(t) {
+  await fetch('/theme', {
+    method:'POST', headers:{'Content-Type':'application/json'},
+    body: JSON.stringify({theme: t})
+  });
+  document.documentElement.setAttribute('data-theme', t);
+  document.querySelectorAll('.theme-dot').forEach(d => {
+    d.classList.toggle('active', d.dataset.t === t);
+  });
+  toast('Theme changed to ' + t);
+}
+
+// ── UPLOAD ────────────────────────────────────────────────────
+async function uploadFiles(e, cat) {
+  const files = e.target.files;
+  if (!files.length) return;
+  const fd = new FormData();
+  for (const f of files) fd.append('files', f);
+
+  toast('⏳ Uploading...');
+  const res  = await fetch(`/upload/${cat}`, {method:'POST', body:fd});
+  const data = await res.json();
+  if (data.error) { toast('❌ ' + data.error); return; }
+
+  const grid  = document.getElementById(`grid-${cat}`);
+  const empty = document.getElementById(`empty-${cat}`);
+  empty.classList.remove('show');
+
+  data.added.forEach(item => {
+    const card = document.createElement('div');
+    card.className = 'card'; card.id = `card-${item.id}`;
+    card.innerHTML = `
+      <div class="card-img-wrap">
+        <img class="card-img" src="/static/uploads/${item.file}" alt="${item.name}" loading="lazy"/>
+        <button class="del-btn" onclick="deleteItem('${cat}','${item.id}')" title="Delete">✕</button>
+      </div>
+      <div class="card-body">
+        <div class="card-cat">${cat}</div>
+        <div class="card-name" title="${item.name}">${item.name}</div>
+        <div class="price-row">
+          <div class="price-disp" id="disp-${item.id}">${item.price}</div>
+          <input class="price-inp" id="inp-${item.id}" value="${item.price}"/>
+          <button class="btn-edit" id="ebtn-${item.id}"
+                  onclick="startEdit('${cat}','${item.id}')">✏ Edit</button>
+          <button class="btn-save" id="sbtn-${item.id}"
+                  onclick="savePrice('${cat}','${item.id}')">✓ Save</button>
+        </div>
+      </div>`;
+    grid.appendChild(card);
+  });
+  e.target.value = '';
+  toast(`✅ ${data.added.length} image(s) uploaded!`);
+}
+
+// ── PRICE EDIT ────────────────────────────────────────────────
+function startEdit(cat, id) {
+  document.getElementById(`disp-${id}`).style.display = 'none';
+  document.getElementById(`inp-${id}`).style.display  = 'block';
+  document.getElementById(`ebtn-${id}`).style.display = 'none';
+  document.getElementById(`sbtn-${id}`).style.display = 'block';
+  document.getElementById(`inp-${id}`).focus();
+}
+async function savePrice(cat, id) {
+  const val = document.getElementById(`inp-${id}`).value.trim() || '₹0';
+  await fetch(`/price/${cat}/${id}`, {
+    method:'POST', headers:{'Content-Type':'application/json'},
+    body: JSON.stringify({price: val})
+  });
+  document.getElementById(`disp-${id}`).textContent   = val;
+  document.getElementById(`disp-${id}`).style.display = '';
+  document.getElementById(`inp-${id}`).style.display  = 'none';
+  document.getElementById(`ebtn-${id}`).style.display = '';
+  document.getElementById(`sbtn-${id}`).style.display = 'none';
+  toast('💰 Price saved!');
+}
+
+// ── DELETE ────────────────────────────────────────────────────
+async function deleteItem(cat, id) {
+  if (!confirm('Remove this image?')) return;
+  await fetch(`/delete/${cat}/${id}`, {method:'POST'});
+  document.getElementById(`card-${id}`).remove();
+  const grid = document.getElementById(`grid-${cat}`);
+  if (!grid.children.length)
+    document.getElementById(`empty-${cat}`).classList.add('show');
+  toast('🗑 Item removed.');
+}
+
+// ── DRAG & DROP ───────────────────────────────────────────────
+document.querySelectorAll('.upload-zone').forEach(z => {
+  z.addEventListener('dragover', e => { e.preventDefault(); z.style.borderColor = 'var(--gold)'; });
+  z.addEventListener('dragleave', ()=> z.style.borderColor = '');
+  z.addEventListener('drop', e => {
+    e.preventDefault(); z.style.borderColor = '';
+    const cat = z.id.replace('zone-','');
+    const fakeE = {target:{files: e.dataTransfer.files, value:''}};
+    uploadFiles(fakeE, cat);
+  });
+});
+</script>
+</body>
+</html>

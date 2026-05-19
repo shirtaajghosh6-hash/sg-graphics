@@ -1,0 +1,25 @@
+{
+  "theme": "rose",
+  "categories": {
+    "thumbnails": {
+      "label": "Thumbnails",
+      "emoji": "\ud83d\uddbc\ufe0f",
+      "designs": []
+    },
+    "posters": {
+      "label": "Posters",
+      "emoji": "\ud83c\udfa8",
+      "designs": []
+    },
+    "advertising": {
+      "label": "Advertising Posters",
+      "emoji": "\ud83d\udce2",
+      "designs": []
+    },
+    "pamphlets": {
+      "label": "Pamphlets",
+      "emoji": "\ud83d\udcc4",
+      "designs": []
+    }
+  }
+}
